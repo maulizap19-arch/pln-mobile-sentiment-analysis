@@ -1,0 +1,5 @@
+{
+    "models_dir": "models",
+    "setfit_path": "models/model_multiclass_final",
+    "bertopic_path": "models/model_bertopic"
+}
