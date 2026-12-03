@@ -1,0 +1,7 @@
+No,Ulasan,Prediksi Sentimen,Topic ID,Topik / Kata Dominan,Probabilitas Topik,Probabilitas negatif,Probabilitas netral,Probabilitas positif
+1,"Aplikasi PLN Mobile sangat membantu, pembayaran tagihan menjadi lebih mudah dan cepat.",positif,0,"pln, aplikasi, mobile, pln mobile, membantu, mudah, aplikasi pln",0.7079042199209545,0.015206356181019605,0.08249186415793465,0.902301779661046
+2,Saya kecewa karena pengaduan listrik tidak ditanggapi dan masalah belum selesai.,negatif,2,"aplikasi, tidak, yg, token, tapi, listrik, gak",0.9318071634599104,0.5799305974231612,0.32928220834819666,0.09078719422864182
+3,Bagaimana cara melihat riwayat pembayaran listrik di aplikasi?,negatif,3,"yg, tidak, pln, aplikasi, bank, belum, melakukan",0.4854193728565539,0.5267658624885571,0.35015593257359345,0.1230782049378497
+4,Pembelian token berhasil dan prosesnya sangat praktis.,negatif,4,"daya, aplikasi, pln, membantu, tambah, gangguan, baru",0.576486409602657,0.4246456851689399,0.2645021699541631,0.3108521448768968
+5,Aplikasi sering error ketika saya ingin membuka menu pengaduan.,netral,2,"aplikasi, tidak, yg, token, tapi, listrik, gak",0.9098698531876387,0.3217291968921154,0.436203192507729,0.24206761060015564
+6,Saya ingin mengetahui informasi layanan tambah daya listrik.,netral,4,"daya, aplikasi, pln, membantu, tambah, gangguan, baru",0.8134611565602556,0.2261817581778479,0.4044441802619439,0.36937406156020813

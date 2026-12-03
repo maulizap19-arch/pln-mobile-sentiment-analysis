@@ -1,0 +1,28 @@
+{
+  "text_source": "ulasan",
+  "labels": [
+    "negatif",
+    "netral",
+    "positif"
+  ],
+  "best_base_model": "linear_C1",
+  "best_shots_per_class": 32,
+  "best_validation_macro_f1": 0.6046540943092668,
+  "test_multiclass_metrics": {
+    "Accuracy": 0.7666666666666667,
+    "Precision": 0.6728001375988993,
+    "Recall": 0.6967038809144072,
+    "Macro-F1": 0.6770464147472691,
+    "Weighted-F1": 0.7810283151107372,
+    "Balanced Accuracy": 0.6967038809144072,
+    "MCC": 0.6184428625796974
+  },
+  "topic_coherence_cv": 0.5033608813354581,
+  "random_state": 42,
+  "svm_params": {
+    "kernel": "linear",
+    "C": 1.0
+  },
+  "n_topics": 5,
+  "topic_method": "LDA"
+}
