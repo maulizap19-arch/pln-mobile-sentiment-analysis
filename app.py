@@ -31,7 +31,7 @@ MODELS = (ROOT / config["models_dir"]).resolve()
 
 SETFIT_PATH = (ROOT / config["setfit_path"]).resolve()
 
-BERTOPIC_PATH = (ROOT / config["bertopic_path"]).resolve()
+# BERTOPIC_PATH = (ROOT / config["bertopic_path"]).resolve()
 
 
 # =========================================================
@@ -415,10 +415,10 @@ def preprocess_setfit(text):
     return text.strip()
 
 
-def preprocess_bertopic(text):
+# def preprocess_bertopic(text):
 
-    # Sesuaikan dengan preprocessing saat training.
-    return text.strip()
+#     # Sesuaikan dengan preprocessing saat training.
+#     return text.strip()
 
 
 def preprocess_baseline(text):
@@ -441,7 +441,7 @@ def check_models(mode):
             SETFIT_PATH / "modules.json",
             SETFIT_PATH / "config_setfit.json",
             SETFIT_PATH / "1_Pooling/config.json",
-            BERTOPIC_PATH
+            # BERTOPIC_PATH
         ]
 
     else:
@@ -583,13 +583,12 @@ def load_models(mode):
         )
 
     # -----------------------------------------------------
-    # MODE 1 — SETFIT + BERTOPIC
+    # MODE 1 — SETFIT + LDA
     # -----------------------------------------------------
 
     if mode == MODE1:
 
         from setfit import SetFitModel
-        from bertopic import BERTopic
 
         # Load SetFit
 
@@ -604,43 +603,20 @@ def load_models(mode):
             setfit_model
         )
 
-        # FIX CUDA / CPU
+        # Load LDA
 
-        with patch(
-            "torch.storage._load_from_bytes",
-            side_effect=load_tensor
-        ):
-
-            bertopic_model = BERTopic.load(
-                str(BERTOPIC_PATH)
-            )
-
-        # Pindahkan embedding model ke device aktif
-
-        backend = getattr(
-            bertopic_model,
-            "embedding_model",
-            None
+        lda_vectorizer = joblib.load(
+            MODELS / "lda_vectorizer.joblib"
         )
 
-        embedding_model = getattr(
-            backend,
-            "embedding_model",
-            None
-        )
-
-        if hasattr(embedding_model, "to"):
-
-            embedding_model.to(DEVICE)
-
-        bertopic_model = fix_bertopic_embedding(
-            bertopic_model,
-            DEVICE
+        lda_model = joblib.load(
+            MODELS / "lda.joblib"
         )
 
         return (
             setfit_model,
-            bertopic_model
+            lda_vectorizer,
+            lda_model
         )
 
     # -----------------------------------------------------
@@ -801,6 +777,7 @@ def probability_dict(classes, scores, mode):
     return result
 
 
+
 # =========================================================
 # 13. NAMA TOPIK
 # =========================================================
@@ -808,10 +785,6 @@ def probability_dict(classes, scores, mode):
 def topic_name(mode, topic_id, words):
 
     if topic_id == -1:
-
-        if mode == MODE1:
-
-            return "Topik belum teridentifikasi"
 
         return "Tidak ada kata dalam kosakata LDA"
 
@@ -825,14 +798,8 @@ def topic_name(mode, topic_id, words):
             )
         )
 
-        key = (
-            "bertopic"
-            if mode == MODE1
-            else "lda"
-        )
-
         mapped_name = data.get(
-            key,
+            "lda",
             {}
         ).get(str(topic_id))
 
@@ -860,7 +827,7 @@ def inference_mode1(text):
 
     sentiment_text = preprocess_setfit(text)
 
-    topic_text = preprocess_bertopic(text)
+    topic_text = preprocess_baseline(text)
 
     if not sentiment_text or not topic_text:
 
@@ -868,12 +835,12 @@ def inference_mode1(text):
             "Teks kosong setelah preprocessing."
         )
 
-    setfit_model, bertopic_model = load_models(
+    setfit_model, lda_vectorizer, lda_model = load_models(
         MODE1
     )
 
     # -----------------------------------------------------
-    # SENTIMENT CLASSIFICATION
+    # SENTIMENT CLASSIFICATION — SETFIT
     # -----------------------------------------------------
 
     prediction = setfit_model.predict(
@@ -910,28 +877,42 @@ def inference_mode1(text):
         )
 
     # -----------------------------------------------------
-    # TOPIC MODELING
+    # TOPIC MODELING — LDA
     # -----------------------------------------------------
 
-    topics, _ = bertopic_model.transform(
+    x = lda_vectorizer.transform(
         [topic_text]
     )
 
-    topic_id = int(topics[0])
+    if x.nnz == 0:
 
-    words = []
+        topic_id = -1
+        words = []
 
-    if topic_id != -1:
+    else:
 
-        topic_words = (
-            bertopic_model.get_topic(topic_id)
-            or []
+        distribution = lda_model.transform(x)[0]
+
+        topic_id = int(
+            np.argmax(distribution)
         )
 
+        vocab = (
+            lda_vectorizer.get_feature_names_out()
+        )
+
+        indices = np.argsort(
+            lda_model.components_[topic_id]
+        )[-5:][::-1]
+
         words = [
-            str(word)
-            for word, weight in topic_words[:5]
+            str(vocab[i])
+            for i in indices
         ]
+
+    # -----------------------------------------------------
+    # RETURN RESULT
+    # -----------------------------------------------------
 
     return {
         "label": label,
@@ -1145,7 +1126,7 @@ with left:
 
             MODE1:
                 "Metode utama: klasifikasi sentimen "
-                "SetFit dan pemodelan topik BERTopic",
+                "SetFit dan pemodelan topik LDA",
 
             MODE2:
                 "Baseline: klasifikasi sentimen "
@@ -1350,9 +1331,7 @@ with right:
             )
 
             topic_model = (
-                "BERTopic"
-                if mode == MODE1
-                else "LDA"
+                "LDA"
             )
 
             confidence = (
@@ -1659,7 +1638,7 @@ st.html("""
 
     &nbsp; | &nbsp;
 
-    SetFit · BERTopic · TF-IDF · SVM · LDA
+    SetFit · TF-IDF · SVM · LDA
 
 </div>
 """)
