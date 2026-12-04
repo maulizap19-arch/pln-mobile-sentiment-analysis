@@ -937,7 +937,25 @@ def inference_mode1(text):
     # -----------------------------------------------------
     # TOPIC MODELING
     # -----------------------------------------------------
+    umap_model = bertopic_model.umap_model
 
+    st.write("UMAP metric:", repr(umap_model.metric))
+    st.write("UMAP metric type:", type(umap_model.metric))
+
+    st.write(
+        "UMAP input distance function:",
+        repr(getattr(umap_model, "_input_distance_func", None))
+    )
+
+    st.write(
+        "Input distance function type:",
+        type(getattr(umap_model, "_input_distance_func", None))
+    )
+
+    st.write(
+        "UMAP output metric:",
+        repr(getattr(umap_model, "output_metric", None))
+    )
     topics, _ = bertopic_model.transform(
         [topic_text]
     )
