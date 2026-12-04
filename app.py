@@ -1270,8 +1270,13 @@ with left:
 
                 except Exception as error:
 
-                    st.error(
-                        f"Analisis gagal: {error}"
+                    import traceback
+
+                    st.error(f"Analisis gagal: {error}")
+
+                    st.code(
+                    traceback.format_exc(),
+                    language="text"
                     )
 
 
