@@ -1,13 +1,7 @@
-
 {
-  "svm": {
-    "0": "Negatif",
-    "1": "Netral",
-    "2": "Positif"
-  },
-  "setfit": {
-    "0": "Negatif",
-    "1": "Netral",
-    "2": "Positif"
-  }
+    "svm": {
+        "0": "negatif",
+        "1": "netral",
+        "2": "positif"
+    }
 }

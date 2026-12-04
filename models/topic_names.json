@@ -1,15 +1,18 @@
-
 {
-  "lda": {
-    "0": "Pembayaran dan Tagihan Listrik",
-    "1": "Pembelian Token Listrik",
-    "2": "Gangguan dan Pemadaman Listrik",
-    "3": "Pelayanan dan Pengaduan Pelanggan",
-    "4": "Aplikasi dan Fitur PLN Mobile",
-    "5": "Transaksi dan Metode Pembayaran",
-    "6": "Penambahan Daya Listrik",
-    "7": "Kualitas dan Performa Aplikasi",
-    "8": "Informasi Penggunaan Listrik",
-    "9": "Kepuasan Pengguna"
-  }
+    "bertopic": {
+        "-1": "Topik Belum Teridentifikasi",
+        "0": "Pengalaman Penggunaan PLN Mobile",
+        "1": "Kendala Aplikasi dan Pembaruan Sistem",
+        "2": "Manfaat Aplikasi dan Layanan Kelistrikan",
+        "3": "Pembelian Token dan Kendala Pembayaran",
+        "4": "Kemudahan Pembayaran Tagihan Listrik",
+        "5": "Kemudahan Penggunaan dan Pengaduan",
+        "6": "Layanan dan Pemasangan ICONNET",
+        "7": "Penanganan dan Penyelesaian Pengaduan",
+        "8": "Layanan Customer Service dan Live Chat",
+        "9": "Informasi Gangguan dan Pemadaman Listrik",
+        "10": "Kualitas dan Responsivitas Pelayanan",
+        "11": "Pembayaran melalui Layanan Perbankan"
+    },
+    "lda": {}
 }
