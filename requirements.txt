@@ -1,14 +1,21 @@
+
 streamlit==1.51.0
 setfit==1.2.0
 bertopic==0.17.4
 sentence-transformers==5.7.0
 transformers==5.23.0
+
 scikit-learn==1.6.1
 pandas==2.2.3
 numpy==2.4.6
 joblib==1.6.0
+
 torch==2.14.1
 requests==2.32.4
 umap-learn==0.5.12
 hdbscan==0.8.44
 safetensors==0.8.0
+
+# NUMBA COMPATIBILITY FIX
+numba==0.68.1
+llvmlite==0.50.1
