@@ -14,6 +14,14 @@ import streamlit as st
 from pathlib import Path
 from unittest.mock import patch
 
+    # -----------------------------------------------------
+# DEBUG UMAP AND NUMBA
+# -----------------------------------------------------
+
+import numba
+import llvmlite
+import sklearn
+import umap
 
 # =========================================================
 # 1. KONFIGURASI DIREKTORI MODEL
@@ -909,6 +917,23 @@ def inference_mode1(text):
             MODE1
         )
 
+
+    st.write("### Debug Model BERTopic")
+
+    st.write("Numba:", numba.__version__)
+    st.write("llvmlite:", llvmlite.__version__)
+    st.write("UMAP:", umap.__version__)
+    st.write("Scikit-learn:", sklearn.__version__)
+
+    st.write(
+        "UMAP metric:",
+        repr(bertopic_model.umap_model.metric)
+    )
+
+    st.write(
+        "Metric type:",
+        type(bertopic_model.umap_model.metric).__name__
+    )
     # -----------------------------------------------------
     # TOPIC MODELING
     # -----------------------------------------------------
